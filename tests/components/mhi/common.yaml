@@ -1,0 +1,90 @@
+sensor:
+  - platform: template
+    id: room_thermometer
+    lambda: return 21.0;
+  - platform: mhi
+    frame_errors:
+      name: Frame errors
+    internal_setpoint:
+      name: Internal setpoint
+    return_air_temperature:
+      name: Return air temperature
+    indoor_u_bend_temperature:
+      name: Indoor coil U-bend temperature
+    indoor_gas_header_temperature:
+      name: Indoor coil gas header temperature
+    humidity:
+      name: Humidity
+    indoor_fan_step:
+      name: Indoor fan step
+    run_energy:
+      name: Run energy
+    indoor_run_hours:
+      name: Indoor run hours
+    outdoor_air_temperature:
+      name: Outdoor air temperature
+    outdoor_coil_temperature:
+      name: Outdoor coil temperature
+    outdoor_coil_fine_temperature:
+      name: Outdoor coil fine temperature
+    compressor_frequency:
+      name: Compressor frequency
+    current:
+      name: Current
+    power:
+      name: Power
+    energy:
+      name: Energy
+    discharge_pipe_temperature:
+      name: Discharge pipe temperature
+    discharge_superheat:
+      name: Discharge superheat
+    expansion_valve:
+      name: Expansion valve
+    outdoor_fan_step:
+      name: Outdoor fan step
+    protection_state:
+      name: Protection state
+    compressor_run_hours:
+      name: Compressor run hours
+
+mhi:
+  id: ac
+  mosi_pin: ${mosi_pin}
+  miso_pin: ${miso_pin}
+  clk_pin: ${clk_pin}
+  external_temperature_sensor: room_thermometer
+
+climate:
+  - platform: mhi
+    mhi_id: ac
+    name: AC
+
+binary_sensor:
+  - platform: mhi
+    hot_start:
+      name: Hot start
+    compressor:
+      name: Compressor
+    compressor_demand:
+      name: Compressor demand
+    defrost:
+      name: Defrost
+    heating:
+      name: Heating
+
+switch:
+  - platform: mhi
+    active_mode:
+      name: Active mode
+    silent_mode:
+      name: Silent mode
+    three_d_auto:
+      name: 3D Auto
+
+select:
+  - platform: mhi
+    vertical_vanes:
+      name: Vanes up-down
+    horizontal_vanes:
+      name: Vanes left-right

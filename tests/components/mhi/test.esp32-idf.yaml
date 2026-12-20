@@ -1,0 +1,6 @@
+substitutions:
+  mosi_pin: GPIO13
+  miso_pin: GPIO12
+  clk_pin: GPIO14
+
+<<: !include common.yaml
