@@ -152,7 +152,9 @@ void MhiComponent::loop() {
 
   const uint32_t errors = this->bus_.frame_errors();
   if (errors != this->last_frame_errors_) {
-    ESP_LOGW(TAG, "Frame errors: %" PRIu32, errors);
+    if (errors != 0) {
+      ESP_LOGW(TAG, "Frame errors: %" PRIu32, errors);
+    }
     this->last_frame_errors_ = errors;
 #ifdef USE_SENSOR
     if (this->frame_errors_sensor_ != nullptr)

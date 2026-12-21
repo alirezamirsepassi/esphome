@@ -221,7 +221,8 @@ class MhiComponent : public Component {
   bool current_turn_{false};
   uint32_t answered_at_[ITEM_COUNT]{};
   std::array<uint8_t, 5> last_answer_{};
-  uint32_t last_frame_errors_{0};
+  // Not a count, so the first loop publishes 0.
+  uint32_t last_frame_errors_{UINT32_MAX};
   uint32_t last_frame_at_{0};
 
   float energy_{0.0f};
