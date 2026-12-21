@@ -101,12 +101,13 @@ SENSORS = {
         state_class=STATE_CLASS_MEASUREMENT,
     ),
     CONF_INDOOR_FAN_STEP: _diagnostic(icon="mdi:fan"),
-    # The unit's own counter for the current run, in 0.25 kWh steps; resets at power-on.
+    # The unit's own counter for the current run, in 0.25 kWh steps; resets at power-on, which total_increasing
+    # reads as a new cycle.
     CONF_RUN_ENERGY: sensor.sensor_schema(
         unit_of_measurement=UNIT_KILOWATT_HOURS,
         accuracy_decimals=2,
         device_class=DEVICE_CLASS_ENERGY,
-        state_class=STATE_CLASS_MEASUREMENT,
+        state_class=STATE_CLASS_TOTAL_INCREASING,
     ),
     CONF_INDOOR_RUN_HOURS: _run_hours(),
     CONF_OUTDOOR_AIR_TEMPERATURE: _temperature(),
